@@ -1,54 +1,217 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Mushrooms</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍄 卡通蘑菇乐园 | Cartoon Mushroom Gallery</title>
   <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #e0f7fa 0%, #c8e6c9 50%, #dcedc8 100%);
+      --card-bg: #ffffffcc;
+      --card-border: #ffffff80;
+      --shadow: 0 8px 24px rgba(0,0,0,0.08);
+      --shadow-hover: 0 12px 32px rgba(0,0,0,0.15);
+      --text-main: #333;
+      --text-sub: #666;
+      --accent: #2e7d32;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      margin: 0;
-      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
     }
-    .container {
+
+    header {
       text-align: center;
+      padding: 3rem 1.5rem 1.5rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      color: var(--accent);
+      text-shadow: 2px 2px 0px rgba(255,255,255,0.6);
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-sub);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .mushroom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 2rem;
       padding: 2rem;
-      background: white;
-      border-radius: 16px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-      max-width: 500px;
+      max-width: 1200px;
+      margin: 0 auto;
     }
-    h1 {
-      color: #8b5a3c;
+
+    .mushroom-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      cursor: default;
+    }
+
+    .mushroom-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: var(--shadow-hover);
+      background: #ffffffe6;
+    }
+
+    .mushroom-card svg {
+      width: 100%;
+      max-width: 140px;
+      height: auto;
       margin-bottom: 1rem;
-      font-size: 2.5rem;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+      transition: transform 0.3s ease;
     }
-    p {
-      color: #555;
-      font-size: 1.2rem;
-      margin: 0;
+
+    .mushroom-card:hover svg {
+      transform: rotate(-3deg) scale(1.08);
     }
-    .mushroom {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-      animation: bounce 2s infinite;
+
+    .mushroom-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.4rem;
+      color: #222;
     }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
+
+    .mushroom-card p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dashed currentColor;
+    }
+
+    @media (max-width: 600px) {
+      .mushroom-grid { padding: 1rem; gap: 1.5rem; }
+      header { padding: 2rem 1rem 1rem; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="mushroom">🍄</div>
-    <h1>Mushroom</h1>
-    <p>Hello world</p>
-  </div>
+
+  <header>
+    <h1>🍄 卡通蘑菇乐园</h1>
+    <p>纯 CSS + SVG 绘制，无需外部图片。响应式布局，适配手机与桌面端。</p>
+  </header>
+
+  <main class="mushroom-grid">
+    
+    <div class="mushroom-card">
+      <svg viewBox="0 0 100 120" role="img" aria-label="经典红蘑菇">
+        <title>经典红蘑菇</title>
+        <rect x="35" y="70" width="30" height="45" rx="8" fill="#f5f5dc"/>
+        <path d="M10 70 Q10 20 50 10 Q90 20 90 70 Z" fill="#e53935"/>
+        <circle cx="30" cy="45" r="8" fill="#fff"/>
+        <circle cx="65" cy="55" r="6" fill="#fff"/>
+        <circle cx="50" cy="30" r="7" fill="#fff"/>
+        <circle cx="40" cy="60" r="4" fill="#fff"/>
+      </svg>
+      <h3>经典红菇</h3>
+      <p>童话森林里最常见的幸运象征</p>
+    </div>
+
+    <div class="mushroom-card">
+      <svg viewBox="0 0 100 120" role="img" aria-label="蓝梦蘑菇">
+        <title>蓝梦蘑菇</title>
+        <rect x="30" y="75" width="40" height="40" rx="10" fill="#e0e0e0"/>
+        <path d="M5 75 Q5 15 50 5 Q95 15 95 75 Z" fill="#1e88e5"/>
+        <circle cx="25" cy="50" r="9" fill="#ffeb3b"/>
+        <circle cx="75" cy="50" r="9" fill="#ffeb3b"/>
+        <circle cx="50" cy="35" r="7" fill="#ffeb3b"/>
+      </svg>
+      <h3>蓝梦菇</h3>
+      <p>据说闻一下能梦见星空</p>
+    </div>
+
+    <div class="mushroom-card">
+      <svg viewBox="0 0 100 120" role="img" aria-label="森林绿蘑菇">
+        <title>森林绿蘑菇</title>
+        <rect x="38" y="70" width="24" height="45" rx="6" fill="#d7ccc8"/>
+        <path d="M15 70 Q15 30 50 20 Q85 30 85 70 Z" fill="#43a047"/>
+        <circle cx="35" cy="55" r="5" fill="#fff9c4"/>
+        <circle cx="65" cy="60" r="4" fill="#fff9c4"/>
+        <circle cx="50" cy="45" r="6" fill="#fff9c4"/>
+      </svg>
+      <h3>森语绿菇</h3>
+      <p>常年生长在古树根部的隐士</p>
+    </div>
+
+    <div class="mushroom-card">
+      <svg viewBox="0 0 100 120" role="img" aria-label="魔法紫蘑菇">
+        <title>魔法紫蘑菇</title>
+        <rect x="32" y="72" width="36" height="42" rx="8" fill="#f0f0f0"/>
+        <path d="M8 72 Q8 10 50 0 Q92 10 92 72 Z" fill="#7e57c2"/>
+        <circle cx="20" cy="40" r="7" fill="#e1bee7"/>
+        <circle cx="80" cy="40" r="7" fill="#e1bee7"/>
+        <circle cx="50" cy="25" r="8" fill="#e1bee7"/>
+        <circle cx="35" cy="58" r="5" fill="#e1bee7"/>
+        <circle cx="65" cy="58" r="5" fill="#e1bee7"/>
+      </svg>
+      <h3>幻紫魔菇</h3>
+      <p>夜晚会散发微弱的荧光</p>
+    </div>
+
+    <div class="mushroom-card">
+      <svg viewBox="0 0 100 120" role="img" aria-label="阳光橙蘑菇">
+        <title>阳光橙蘑菇</title>
+        <rect x="36" y="74" width="28" height="40" rx="7" fill="#efebe9"/>
+        <path d="M12 74 Q12 25 50 15 Q88 25 88 74 Z" fill="#fb8c00"/>
+        <circle cx="30" cy="50" r="6" fill="#ffffff"/>
+        <circle cx="70" cy="50" r="6" fill="#ffffff"/>
+        <circle cx="50" cy="35" r="7" fill="#ffffff"/>
+      </svg>
+      <h3>暖阳橙菇</h3>
+      <p>喜欢吸收清晨的第一缕阳光</p>
+    </div>
+
+    <div class="mushroom-card">
+      <svg viewBox="0 0 100 120" role="img" aria-label="粉色精灵蘑菇">
+        <title>粉色精灵蘑菇</title>
+        <rect x="34" y="76" width="32" height="38" rx="9" fill="#fafafa"/>
+        <path d="M10 76 Q10 20 50 10 Q90 20 90 76 Z" fill="#ec407a"/>
+        <circle cx="25" cy="45" r="8" fill="#fce4ec"/>
+        <circle cx="75" cy="55" r="6" fill="#fce4ec"/>
+        <circle cx="50" cy="30" r="9" fill="#fce4ec"/>
+        <circle cx="45" cy="60" r="5" fill="#fce4ec"/>
+      </svg>
+      <h3>精灵粉菇</h3>
+      <p>传说中仙子休息的宝座</p>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>💡 部署提示：将此文件保存为 <code>index.html</code> 推送到 GitHub 仓库，并在 Settings → Pages 中开启 GitHub Pages 即可在线访问。</p>
+    <p>Made with ❤️ and pure SVG/CSS</p>
+  </footer>
+
 </body>
 </html>
